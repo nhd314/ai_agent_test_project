@@ -1,0 +1,6 @@
+INFO:     Will watch for changes in these directories: ['D:\\cursorProject\\backend']
+ERROR:    [WinError 10013] 以一种访问权限不允许的方式做了一个访问套接字的尝试。
+Initialized default KB: 技术文档
+Initialized default KB: 产品资料
+Initialized default KB: 用户手册
+KnowledgeService instance created

@@ -1,0 +1,292 @@
+/* 主题样式适配 */
+
+/* 页面容器背景 */
+:root {
+  /* 默认使用深色主题变量 */
+  --page-bg: var(--bg-primary);
+  --page-bg-gradient: var(--bg-gradient-primary);
+}
+
+/* 页面容器样式 */
+.page-container {
+  min-height: 100vh;
+  /* background: var(--bg-gradient-primary); */
+  position: relative;
+  overflow: hidden;
+}
+
+/* 主要内容区域 */
+.main-content {
+  background: var(--bg-primary);
+  transition: all var(--transition-normal);
+  position: relative;
+}
+
+/* 所有页面应该应用的容器样式 */
+.agents-container,
+.chat-container,
+.settings-container,
+.knowledge-base-container {
+  background: var(--bg-primary);
+  transition: all var(--transition-normal);
+  position: relative;
+}
+
+/* 背景装饰效果 */
+.page-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--bg-gradient-secondary);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.page-container::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-gradient-tertiary);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 卡片样式 */
+.el-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(10px);
+  transition: all var(--transition-normal);
+  position: relative;
+  z-index: 1;
+}
+
+.el-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-xl);
+  border-color: var(--border-glow);
+}
+
+.el-card__header {
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 20px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0 !important;
+}
+
+/* 按钮样式适配 */
+.el-button {
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.el-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left var(--transition-slow);
+}
+
+.el-button:hover::before {
+  left: 100%;
+}
+
+.el-button--primary {
+  background: var(--primary-gradient);
+  border: none;
+  color: white;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.el-button--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+}
+
+.el-button--primary:active {
+  transform: translateY(0);
+}
+
+.el-button--success {
+  background: var(--secondary-gradient);
+  border: none;
+  color: white;
+  box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);
+}
+
+.el-button--success:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(79, 172, 254, 0.5);
+}
+
+/* 输入框样式适配 */
+.el-input__inner {
+}
+
+/* .el-input__inner:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  background: var(--bg-card);
+} */
+
+/* 选择框样式适配 */
+/* .el-select .el-input__inner {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.el-select .el-input__inner:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+} */
+
+/* 表格样式适配 */
+.el-table {
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
+.el-table th {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border-bottom-color: var(--border-color);
+}
+
+.el-table td {
+  border-bottom-color: var(--border-color);
+}
+
+.el-table::before {
+  background: var(--border-color);
+}
+
+/* 对话框样式适配 */
+.el-dialog {
+  background: var(--bg-card);
+  border-color: var(--border-color);
+}
+
+.el-dialog__header {
+  border-bottom-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.el-dialog__title {
+  color: var(--text-primary);
+}
+
+.el-dialog__body {
+  color: var(--text-primary);
+}
+
+/* Tab样式适配 */
+.el-tabs__header {
+  border-bottom-color: var(--border-color);
+}
+
+.el-tabs__nav-wrap::after {
+  background: var(--border-color);
+}
+
+.el-tabs__item {
+  color: var(--text-secondary);
+}
+
+.el-tabs__item:hover {
+  color: var(--primary-color);
+}
+
+.el-tabs__item.is-active {
+  color: var(--primary-color);
+}
+
+.el-tabs__active-bar {
+  background: var(--primary-gradient);
+}
+
+/* 分页样式适配 */
+.el-pagination {
+  color: var(--text-primary);
+}
+
+.el-pager li {
+  color: var(--text-secondary);
+  background: var(--bg-secondary);
+}
+
+.el-pager li:hover {
+  color: var(--primary-color);
+}
+
+.el-pager li.active {
+  background: var(--primary-gradient);
+  color: white;
+}
+
+/* 空状态样式适配 */
+.el-empty {
+  padding: 60px 0;
+}
+
+.el-empty__description {
+  color: var(--text-tertiary);
+}
+
+/* 加载样式适配 */
+.el-loading-mask {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+.el-loading-spinner {
+  color: var(--primary-color);
+}
+
+/* 提示框样式适配 */
+.el-message-box {
+  background: var(--bg-card);
+  border-color: var(--border-color);
+}
+
+.el-message-box__title {
+  color: var(--text-primary);
+}
+
+.el-message-box__content {
+  color: var(--text-primary);
+}
+
+.el-message-box__btns button {
+  border: 1px solid var(--border-color);
+}
+
+.el-message-box__btns button:not(.el-button--primary) {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+/* 确保所有页面背景色正确 */
+html {
+  background: var(--bg-primary);
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
